@@ -1,5 +1,7 @@
 # 04 — Implementation plan: shipped phases and remaining fixes
 
+> **Changed 2026-12-27.** The three tiers and `/checkout` are gone. The site now shows one plan with "Contact us for pricing" and an email-only `/request-setup` page. No payment is taken here, and "Log in" is a link to the real app. Where older text below says otherwise, `CLAUDE.md` and `specs/06` win.
+
 Status: this document previously planned a single-page, lead-capture-only build that hadn't started yet. That build happened, then grew well past its original scope into a real multi-page purchase site. This version replaces the forward-looking plan with (1) a record of what actually shipped, confirmed against git log, and (2) the concrete remaining-fixes task list for what's still broken, confirmed by direct code/file inspection on 2026-11-11.
 
 ---
@@ -37,35 +39,20 @@ That's five real feature phases shipped on top of the original lead-capture buil
 
 Numbered F0–F10 by severity, not by dependency order; most are independent and can be done in any order except where noted.
 
-### F0 — Checkout payment verification (highest priority; a trust/integrity bug, not a copy bug)
-
-**Objective.** Stop showing a "payment received" confirmation without a real, server-verified payment.
-
-**Confirmed problem** (`specs/03` §6.1, §7.2, §8.1): `checkout/page.tsx`'s success state is set directly by the Razorpay client-side `handler` callback. When `NEXT_PUBLIC_RAZORPAY_KEY_ID` is unset or the SDK fails to load, it falls back to a `setTimeout` that shows success anyway — explicitly commented in the source as a "simulated integration response." There is no server route anywhere (`src/app/api/`) that creates a Razorpay order or verifies a payment.
-
-**Fix.**
-1. Add a server route that creates the real Razorpay order (server-side secret key, real amount from the real plan catalogue — never trust a client-supplied amount).
-2. After the client-side Checkout flow reports success, verify it server-side — either via Razorpay's webhook (signature-verified) or by posting the payment id/signature back to a server route that verifies it against Razorpay's API. This mirrors the real backend's own rule (`backend/CLAUDE.md`: paid state comes only from a verified source, never the client's word alone) and the legacy lead-capture form's "destination must ack before success" rule (`specs/03` §9.2) — both already-proven patterns in this codebase.
-3. Only show the confirmation screen after that server-side verification succeeds.
-4. **Delete the `setTimeout` fake-success fallback entirely.** If Razorpay isn't configured, show an honest "payment isn't set up yet" state (same honesty principle as the old lead form's "isn't connected yet" notice) — never a fake success.
-5. Capture buyer details (name/email/phone/hostel/city/plan) server-side at order-creation time, independent of whether the payment completes, so an abandoned checkout still leaves a record the team can follow up on manually.
-
-**Acceptance criteria.**
-- [ ] No code path can reach the confirmation screen without a server-verified Razorpay payment.
-- [ ] Buyer details are captured server-side before payment, not only inside the Razorpay order's `notes`.
-- [ ] Payment details (card numbers, full payment payloads) are never logged; only an outcome/status and order id are.
+### F0 — Checkout payment verification
+**Closed (2026-12-27).** Checkout is deleted and replaced by `/request-setup`; no payment is taken on this site. If payment returns, create the order and verify the signature on the server before confirming anything.
 
 ### F1 — Pricing table payment-gating fix
-`/pricing`'s comparison table lists online payment as Portfolio-only; the real backend doesn't gate it by plan (`specs/06` §3.1). Fix the table to list it on every tier; keep Portfolio's real differentiator (priority phone/dedicated-rep support) as-is.
+**Resolved (2026-12-27).** `/pricing` lists online rent payment as coming soon on every tier.
 
 ### F2 — 24-hour SLA consistency
-Homepage/FAQ currently say the team "connects within 2 hours" / "operational day one" in places; `/pricing`, `/checkout` and `/terms` say 24 hours. Standardize on **24 hours**, everywhere it's mentioned.
+**Resolved (2026-12-27).** 24 hours everywhere.
 
 ### F3 — Hero "Product Screenshot Placeholder" text
-The hero shows this literal text to real visitors. Replace with a real illustrative preview (same "Illustrative preview · sample data" captioning convention used elsewhere) or a proper empty-state visual — never visible placeholder-labelled text in production.
+**Resolved (2026-12-27).** The hero mockup carries the standard "Illustrative preview · sample data" label.
 
 ### F4 — `#contact` anchor
-"Talk to Setup Team" (homepage) and "Talk to us" (pricing) link to a `#contact` anchor that may not resolve to a real section id. Either add the id to a real section, or point these links at `/contact` directly.
+**Resolved (2026-12-27).** "Talk to us" goes to `/contact` on both pages.
 
 ### F5 — Placeholder phone number
 **Partly resolved (2026-11-11).** The fake `+91 98765 43210` is removed from the code; no phone is shown anywhere until `NEXT_PUBLIC_CONTACT_PHONE` is set to a real number (every phone link/row then appears). Still open: set the real number.

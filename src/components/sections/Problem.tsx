@@ -125,11 +125,11 @@ export function Problem() {
                 </p>
               </div>
 
-              {/* Bottom Owner Quote / Observation */}
+              {/* What the product does about it */}
               <div className="mt-6 pt-4 border-t border-line/60">
                 <span className="font-body text-caption font-medium text-dust flex items-center gap-2">
                   <span className="size-1.5 rounded-full bg-clay-600/50" />
-                  Resolved on day 1 with dedicated account setup
+                  {card.answer}
                 </span>
               </div>
             </article>

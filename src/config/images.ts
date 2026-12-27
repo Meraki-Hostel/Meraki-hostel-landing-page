@@ -9,6 +9,10 @@ import mascotStudent from "@/assets/mascots/student.jpg";
 import mascotOwner from "@/assets/mascots/owner.jpg";
 import mascotSupport from "@/assets/mascots/support.jpg";
 import logoMark from "@/assets/logo/mark.png";
+import appRooms from "@/assets/app/rooms-and-beds.webp";
+import appRoomsPhone from "@/assets/app/rooms-and-beds-phone.webp";
+import appPayments from "@/assets/app/payments.webp";
+import appComplaints from "@/assets/app/complaints.webp";
 
 // Stock photography from Unsplash (free Unsplash License; downloaded 2026-10-29 via the
 // official download links). These are not customer, staff or property photos.
@@ -75,6 +79,28 @@ export const mascots = {
 export const logo = {
   src: logoMark,
   alt: "StayPookie logo mark",
+};
+
+// Real StayPookie app screens from a test property. Resident names are painted
+// over in the files themselves. Any replacement must hide names, phone numbers,
+// emails and addresses before it is added to the repo.
+export const appScreens = {
+  rooms: {
+    src: appRooms,
+    alt: "Rooms and beds screen: 96 beds, 71 occupied, 24 available and 1 blocked, with each room's beds shown as taken or available",
+  },
+  roomsPhone: {
+    src: appRoomsPhone,
+    alt: "Rooms and beds screen: two rooms on floor 3, with each bed shown as taken or available",
+  },
+  payments: {
+    src: appPayments,
+    alt: "Payments screen for November 2026: ₹6,00,700 expected and ₹4,39,500 collected, 73% of expected",
+  },
+  complaints: {
+    src: appComplaints,
+    alt: "Complaints screen: 6 open and 4 in progress",
+  },
 };
 
 /** Unique photographers, for the footer credit line. */

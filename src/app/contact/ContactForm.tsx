@@ -148,9 +148,8 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
           </h1>
 
           <p className="mt-3 font-body text-lead text-dust max-w-2xl">
-            Whether you have pre-sales questions about property limits, need
-            help choosing a plan, or need onboarding assistance, we reply
-            promptly.
+            Whether you have a question about features or pricing, want to
+            request setup, or need support, we reply within 24 hours.
           </p>
         </div>
 
@@ -268,11 +267,9 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
                       className="mt-1.5 w-full rounded-btn border border-line bg-canvas-ivory px-3.5 py-2.5 font-body text-body text-espresso focus:border-clay-600 focus:outline-none focus:ring-1 focus:ring-clay-600"
                     >
                       <option value="pre-sales">
-                        Pre-Sales / Plan Selection Question
+                        Features or pricing question
                       </option>
-                      <option value="onboarding">
-                        Assisted Onboarding & Account Setup
-                      </option>
+                      <option value="onboarding">Request setup</option>
                       <option value="support">Existing Customer Support</option>
                     </select>
                   </div>
@@ -385,8 +382,8 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
                 Reach Us Directly
               </h2>
               <p className="mt-1 font-body text-small text-dust leading-relaxed">
-                Prefer direct communication? Email our team and we&rsquo;ll reply
-                promptly.
+                Prefer direct communication? Email our team and we&rsquo;ll
+                reply within 24 hours.
               </p>
 
               <div className="mt-6 space-y-4 font-body text-small">
@@ -431,10 +428,7 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
                 <span className="font-semibold text-espresso block">
                   Support Response Hours
                 </span>
-                <span>
-                  Monday through Saturday, 9:00 AM – 7:00 PM IST. Emergency
-                  alerts supported 24/7 for active accounts.
-                </span>
+                <span>Monday through Saturday, 9:00 AM – 7:00 PM IST.</span>
               </div>
             </div>
           </div>

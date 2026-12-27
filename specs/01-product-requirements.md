@@ -1,5 +1,7 @@
 # 01 — Product requirements: StayPookie marketing & purchase site
 
+> **Changed 2026-12-27.** The three tiers and `/checkout` are gone. The site now shows one plan with "Contact us for pricing" and an email-only `/request-setup` page. No payment is taken here, and "Log in" is a link to the real app. Where older text below says otherwise, `CLAUDE.md` and `specs/06` win.
+
 ## 0. Addendum (2026-11-11) — read this first
 
 **The premise this document was originally written against was wrong, not just out of date.** It was written as if StayPookie ("Meraki," at the time) had no product at all yet — "pre-product, greenfield," every capability "Planned" or "Unknown," no pricing, no login because nothing existed to log into. That was never true in the way the document assumed: the real product (owner/manager/student dashboards, a full backend, a database, auth, billing) already existed in a separate codebase the whole time. This folder was only ever meant to be its **marketing and plan-purchase website** — it was never the product, and was never going to contain one.
@@ -22,7 +24,7 @@ These were the real decisions made when this project believed no product existed
 | D-1 (OQ-1) | Keep lead submission disabled until configured. Build the API route and webhook integration with validation and error handling; never pretend leads are saved. | Became the legacy `/api/lead` route — likely dead now that `/checkout` exists (see `specs/06` §4, §7 open questions). |
 | D-2 (OQ-5, OQ-14) | Contact email from configuration, never a placeholder; lead capture stays disabled until reviewed. | Superseded: this site now has a real (if placeholder-pending-replacement) contact number on `/contact` and in the footer, and a real purchase flow, not a gated lead form. |
 | D-3 (OQ-2) | After early access: manual follow-up, no promised demo or date. | The underlying idea (manual, human-reviewed setup) carried forward correctly into the real checkout confirmation copy — see §8.6 — but "early access" framing itself is gone. |
-| D-4 (OQ-3) | Dashboard-preview hero and text wordmark, illustrative previews, no photos/logo yet. | Superseded in part: the hero now shows real product-style visuals, though one known bug (a literal "Product Screenshot Placeholder" label) needs fixing — see `specs/06` §4. |
+| D-4 (OQ-3) | Dashboard-preview hero and text wordmark, illustrative previews, no photos/logo yet. | Superseded in part: the hero now shows real product-style visuals. |
 | D-5 (OQ-4) | Provisional indigo + cream palette, configurable. | Superseded: the shipped palette is the real product's own ivory/clay/espresso system — see `specs/05`. |
 | D-6 (OQ-5, OQ-10) | `/privacy` and `/terms` are drafts, clearly marked for review. | Still true and still correct today — `/privacy`, `/terms` and `/refund-policy` are still explicitly marked "placeholder — needs legal review before launch." This one decision is **not** superseded; keep it until a real review happens. |
 | D-7 (OQ-6) | Scope is the MVP landing page only; maintenance, multi-property and staff roles not presented as live. | **Superseded.** Multi-property, staff roles and maintenance are real, live, confirmed features of the real product (see `specs/06` §3.1) and must be presented as live. |
@@ -38,16 +40,16 @@ StayPookie is a **real, live hostel and PG (paying guest) management platform fo
 
 StayPookie is **not** an accommodation marketplace, a rental-classifieds site, a hotel booking platform or a property-discovery portal, and this marketing site is not for tenants or students looking for a place to stay. (The real product does have a student-facing portal as part of the application itself — that's real and live, but it's not something this marketing site shows or links to; see `specs/06` §3.1.)
 
-**This repo's job.** This repo is **StayPookie's public marketing and plan-purchase website** — not the product. A visitor reads what StayPookie does, picks one of three real paid plans, and buys it through `/checkout`. There is no self-serve login or signup anywhere on this site, by design: StayPookie's team manually provisions the account afterward (a separate internal admin tool exists for this) and emails login details within 24 hours of payment. This site has no dashboard, no database of tenant/property data, and no product auth of its own — and isn't supposed to.
+**This repo's job.** This repo is **StayPookie's public marketing website**, not the product. A visitor reads what StayPookie does and requests setup by email. The team confirms the price, takes payment off this site, sets up the account and emails the login within 24 hours of payment. There is no signup or login form here, only a "Log in" link to the real app.
 
 **Real, live capability summary** (full detail and evidence in `specs/06`):
 
 | Capability | Status | How this site may present it |
 |---|---|---|
-| Rooms, beds & occupancy (single/double/triple/quad, waitlists) | Live | Present tense: "StayPookie shows live room and bed occupancy." |
+| Rooms, beds & occupancy (single/double/triple/quad) | Live | Present tense: "StayPookie shows live room and bed occupancy." |
 | Tenant admission, profiles, move-out | Live | Present tense |
 | Automatic monthly rent (pro-rated, due dates, optional late fees) | Live | Present tense |
-| **Online rent payment via Razorpay** | Live, **on every paid tier** — not plan-gated | Present tense, and consistently *not* gated to one tier anywhere it's mentioned |
+| **Online rent payment via Razorpay** | **Not live** (`specs/06` §3.1) | Only: "Online rent payment is coming soon. Today, managers record payments and residents get PDF receipts." |
 | Manual payment recording, PDF receipts, deposits & refunds | Live | Present tense |
 | Complaints, leave, visitor management (with status history) | Live | Present tense |
 | Maintenance tickets, inventory tracking | Live | Present tense |
@@ -57,7 +59,8 @@ StayPookie is **not** an accommodation marketplace, a rental-classifieds site, a
 | **Multi-property management under one organization** | Live | Present tense — never "unknown" or "exploring it" |
 | Automatic bank/UPI statement reconciliation | Unknown — do not claim | Don't feature |
 | Third-party integrations (WhatsApp, Tally, banks) | Not planned | Don't claim |
-| Document storage, utility billing, mobile app, Hindi support, export formats beyond PDF receipts | Unknown — confirm before claiming | Don't feature until confirmed |
+| Student documents, rent reminders, events, resident feedback, CSV exports | Live | Present tense, in the `specs/06` wording |
+| Utility billing, mobile app, Hindi support, export formats beyond PDF receipts and CSV | Unknown — confirm before claiming | Don't feature until confirmed |
 
 ## 2. Business problem
 
@@ -96,12 +99,12 @@ StayPookie's proposition, correctly stated now: **StayPookie already keeps occup
 |---|---|---|---|---|
 | J1 | A prospective tenant calls asking for a bed | See which beds are vacant right now | I can answer immediately and fill the bed | **Live** |
 | J2 | Rent falls due each month | See who has paid and who still owes | I chase only the people who actually owe | **Live** |
-| J3 | A tenant pays by UPI, cash, bank transfer, or online | Record or accept the payment against that tenant | My dues list stays correct | **Live** — including online payment via Razorpay, on every tier |
+| J3 | A tenant pays by UPI, cash, bank transfer, or online | Record or accept the payment against that tenant | My dues list stays correct | **Live** for recorded payments; online payment is not live (`specs/06` §3.1) |
 | J4 | A tenant moves in or out | Allocate or free a bed and keep their details | My records and occupancy stay accurate | **Live** |
 | J5 | I need a tenant's or the property's details | Find them in one place | I stop searching notebooks and chats | **Live** |
-| J6 | I evaluate the product | Understand quickly what it does, what it costs, and whether it fits my number of properties/beds/staff | I can decide to buy without a sales call | **This site's job** — `/pricing` |
-| J7 | I've decided to buy | Pick a plan and pay, without a demo or a waiting list | I get set up fast | **This site's job** — `/checkout` |
-| J8 | I run several properties | Know StayPookie supports that, and which tier fits | I pick the right plan | **Live** — multi-property is real; tier choice is a property/bed/staff-count decision, not a feature gate |
+| J6 | I evaluate the product | Understand quickly what it does and what's included | I can decide to ask for a price | **This site's job** — `/pricing` |
+| J7 | I've decided to go ahead | Send my details without a demo or a waiting list | I get a reply within 24 hours and get set up fast | **This site's job** — `/request-setup` |
+| J8 | I run several properties | Know StayPookie supports that | I can run them all from one account | **Live** |
 
 ## 5. Landing/site page objectives
 
@@ -119,8 +122,7 @@ StayPookie's proposition, correctly stated now: **StayPookie already keeps occup
 
 | Goal | Type | Definition | Measurement |
 |---|---|---|---|
-| **Plan purchased** | Primary | A completed `/checkout` flow: Razorpay payment confirmed (webhook or verified signature — never the client's word alone) | Count completed checkouts / payment confirmations |
-| Buyer-details submitted, payment not yet confirmed | Diagnostic | Checkout step 2 completed, no confirmed payment | Funnel drop-off signal |
+| **Setup requested** | Primary | An email to hello@staypookie.com from `/request-setup` | Count requests in the mailbox |
 | Understand the product | Secondary | Visitor reaches `/pricing`, `#how-it-works`, opens FAQ items | Needs analytics (none installed — unchanged from before) |
 | Contact/pre-sales enquiry | Diagnostic | `/contact` form submission | Read from the contact destination |
 
@@ -135,7 +137,7 @@ Same anchor-id discipline as before (every anchor must resolve; no `href="#"`); 
 | id | Section | Purpose | CTA(s) |
 |---|---|---|---|
 | — (`<header>`) | Nav | Wordmark, 6 links (Home, Pricing, How it Works, FAQ, About, Contact), persistent CTA | "See Plans" → `/pricing` |
-| `hero` | "Run your hostel. Not your paperwork." | Confident, present-tense promise; real or clearly-labelled product visual (fix the visible "Product Screenshot Placeholder" bug — see `specs/06`) | Primary "See Plans" → `/pricing`; secondary "See how it works" → `#how-it-works` |
+| `hero` | "Run your hostel. Not your paperwork." | Confident, present-tense promise; real or clearly-labelled product visual | Primary "See Plans" → `/pricing`; secondary "See how it works" → `#how-it-works` |
 | `problem` | Pain recognition | Same 4-pain pattern as before (notebooks, spreadsheets, chat, memory) — still true | — |
 | `outcomes`/features | What the owner gets, present tense | Real capabilities from §1, grouped (Billing / Operations / Communication) | — |
 | `roles` | "Built for every role" | Owner / Manager / Student columns — what each one sees (real role-scoping, a genuine trust signal) | — |
@@ -149,8 +151,8 @@ Same anchor-id discipline as before (every anchor must resolve; no `href="#"`); 
 
 | Route | Purpose | Status |
 |---|---|---|
-| `/pricing` | Full 3-tier comparison: Starter ₹1,999/mo (2 properties/120 beds/10 staff), Growth ₹4,999/mo "Most Popular" (6/400/40), Portfolio ₹14,999/mo (25/2,500/250, + priority phone/dedicated-rep support), billed monthly, no GST charged (no GST registration — see CLAUDE.md "Project identity"). **No tier gates a feature** — only property/bed/staff counts. One "Choose [Plan]" CTA per tier → `/checkout?plan=…`; a "Talk to us" link for anything bigger/different instead of inventing a 4th tier. Price display itself is currently flagged off site-wide (`flags.showPricing`, `specs/06` §5) while StayPookie sources design partners. | **Live, with one bug**: the comparison table currently lists online payment as Portfolio-only — fix to list it on every tier (`specs/06` §4 Q1). |
-| `/checkout` | Plan confirm → buyer details (name, email, phone, org/hostel name, property count, city) → Razorpay Checkout/Payment Link → confirmation. Confirmation (and every nearby page) states: **"Payment received. Our team will set up your StayPookie account and email your login within 24 hours."** Pay button disables + shows a spinner on click (no double charges). Success only shown after Razorpay actually confirms. | **Live, with one bug**: the 24-hour figure isn't consistent everywhere yet (`specs/06` §4 Q2). |
+| `/pricing` | One plan with every feature included and "Contact us for pricing"; feature list read from the homepage cards; "Request setup" and "Talk to us" (`/contact`). | Live in code, 2026-12-27 |
+| `/request-setup` | What to send, one button that opens a prefilled email, and what happens next. No form, no payment. `/checkout` redirects here. | Live in code, 2026-12-27 |
 | `/about` | Short, factual: what StayPookie is, who it's for. No invented founding story/team bios unless real. | Live |
 | `/contact` | Pre-sales/support form (name, email/phone, message) | Live; placeholder phone number pending replacement |
 | `/terms`, `/privacy`, `/refund-policy` | Real policy content, each explicitly marked "placeholder — needs legal review before launch" | Live as drafts; keep the draft marking until real review happens |
@@ -185,21 +187,19 @@ Unchanged in substance from the original FR-16–19 (accessible disclosure butto
 
 | ID | Requirement |
 |---|---|
-| FR-50 | Shows exactly the three real tiers (§7.2) with correct prices, limits and feature lists. No invented 4th tier, free trial, discount code, or annual-billing option. |
-| FR-51 | **No feature is plan-gated except by property/bed/staff count.** In particular, online payment via Razorpay must be listed as included on every tier — currently a bug (see `specs/06` §4 Q1), must be fixed. |
-| FR-52 | One "Choose [Plan]" CTA per tier, linking to `/checkout?plan=<starter|growth|portfolio>`. |
-| FR-53 | States plainly that subscriptions are billed monthly. No GST charge, GST invoice, or GSTIN claim anywhere — StayPookie has no GST registration (see CLAUDE.md "Project identity"). |
-| FR-54 | States, near the CTAs, what happens after payment (see FR-61) — the same wording as `/checkout` and `/terms`. |
+| FR-50 | Shows one plan with every feature included and "Contact us for pricing". No tier, limit, ₹ amount, free trial, discount or annual option. |
+| FR-51 | The feature list comes from the homepage feature cards. Online rent payment is shown separately as coming soon. |
+| FR-52 | "Request setup" goes to `/request-setup`; "Talk to us" goes to `/contact`. |
+| FR-53 | No GST charge, invoice or GSTIN claim (see CLAUDE.md "Project identity"). |
 
-### 8.5 Checkout (`/checkout`)
+### 8.5 Request setup (`/request-setup`)
 
 | ID | Requirement |
 |---|---|
-| FR-60 | Three steps: confirm/switch plan → buyer details (name, email, phone, org/hostel name, property count, city) → payment via Razorpay. |
-| FR-61 | **Account setup/login is emailed within 24 hours of payment** — this exact figure must be stated identically on `/checkout`, `/pricing`, the homepage/FAQ, and `/terms`. This is currently inconsistent (homepage/FAQ say "2 hours"/"day one" in places) — a known bug to fix, not a free choice between numbers. |
-| FR-62 | Pay button disables and shows a loading state the instant it's clicked, to prevent double charges. |
-| FR-63 | Success is shown **only** after Razorpay actually confirms payment (webhook or verified signature) — never on the client's word alone. This mirrors the real backend's own payment-verification rule (`specs/06` §3.1) and the original lead-capture form's "never fake success" discipline (§8.6) — both are the same principle applied to a new flow. **This is currently violated in the shipped code** (a client-side `setTimeout` fakes success when Razorpay isn't configured) — see `specs/03` §8.1 and `specs/06` §4 Q0. Fixing it is the single highest-priority open item across all of these specs. |
-| FR-64 | No login link or dashboard link anywhere in the confirmation state — there's nothing to log into from this site. |
+| FR-60 | Lists what to send, and opens a prefilled email to hello@staypookie.com. The address is also shown as text, for visitors without an email app. |
+| FR-61 | States that we reply within 24 hours, that setup and login follow within 24 hours of payment, and that no payment is taken on this site. |
+| FR-62 | Links the Privacy Policy next to the button. |
+| FR-63 | `/checkout`, with or without a `?plan=` value, redirects here. |
 
 ### 8.6 Legacy: early-access form (`/api/lead`) — likely dead, confirm before touching
 
@@ -226,22 +226,22 @@ Same accessible-disclosure requirements as the original FR-50–53 (now renumber
    People who run hostels and PGs: independent PG owners, hostel owners, small and medium operators, property managers, and the administrators who handle day-to-day operations. StayPookie is not a site for finding accommodation, and it isn't for tenants to apply or book through.
 
 3. **Can I track rent and outstanding payments?**
-   Yes. Rent is generated automatically every month, pro-rated on the way in, with an optional late fee. You can record cash/UPI/bank payments by hand, and residents can pay online through Razorpay — on every paid tier, not just one.
+   Yes. Rent is generated automatically every month, pro-rated on the way in, with an optional late fee. Managers record cash, UPI and bank payments, and residents get PDF receipts.
 
 4. **Can I manage rooms and bed occupancy?**
    Yes — set up your rooms and beds, allocate tenants, and see at a glance which beds are occupied and which are vacant.
 
 5. **Can I manage multiple properties?**
-   Yes. An owner's account covers every property in their organization from one place. Pick the plan whose property/bed/staff limits fit what you run today.
+   Yes. An owner's account covers every property in their organization from one place.
 
 6. **Does StayPookie accept online rent payments?**
-   Yes — via Razorpay, live on every paid tier. Residents can pay by UPI, card or net banking; you can also record payments by hand.
+   Online rent payment is coming soon. Today, managers record payments and residents get PDF receipts.
 
 7. **Can tenants use StayPookie directly?**
-   The real product does have a student-facing portal for residents to pay rent, raise complaints and see notices — but that's part of the application itself, not something you sign into from this site.
+   The real product does have a student-facing portal for residents to see dues, raise complaints and see notices — but that's part of the application itself, not something you sign into from this site.
 
 8. **How do I get started?**
-   Choose a plan on [Pricing](/pricing) and check out. After payment, our team sets up your account and emails your login within 24 hours — there's no self-serve signup.
+   Request setup by email. We reply within 24 hours and confirm your price. After payment, our team sets up your account and emails your login within 24 hours.
 
 Excluded on purpose, same as before: customer counts, testimonials, case studies, outcome statistics, launch-date language (there's no launch — it's live), a free trial, a discount code, or annual billing — none of these exist; don't invent any of them.
 
@@ -251,11 +251,10 @@ Excluded on purpose, same as before: customer counts, testimonials, case studies
 
 | Required | Example |
 |---|---|
-| Present-tense statements for every capability in `specs/06` §3.1/§3.2 marked *Implemented & verified* | "StayPookie tracks recorded and online rent payments." |
+| Present-tense statements for every capability in `specs/06` §3.1/§3.2 marked *Implemented & verified* | "StayPookie tracks recorded rent payments." |
 | Multi-property support stated as live | "Run every property you own from one account." |
-| Online payment stated as available on every paid tier, everywhere it's mentioned | Never "Portfolio only" |
-| A real price shown wherever "pricing" is implied | Never route a pricing question to "contact us" when `/pricing` already answers it |
-| Clear statement of what happens after payment (24-hour manual setup) near every Pay button | — |
+| Online rent payment stated as coming soon, everywhere it's mentioned | Never as working today |
+| Clear statement of what happens after payment (24-hour manual setup) wherever setup is described | — |
 
 ### 10.2 Forbidden (unchanged in spirit from the original policy — still correct)
 
@@ -288,11 +287,10 @@ Mostly unchanged in principle, with two real changes from the original (which as
 |---|---|
 | AC-01 | Homepage renders the sections in §7.1's order, each with its documented id. |
 | AC-02 | Changing `brand.name` updates the wordmark, footer, `<title>`, OG title, and FAQ copy, with no other file edited. |
-| AC-03 | A crawl of `<a href>` across `/`, `/pricing`, `/checkout`, `/about`, `/contact`, `/privacy`, `/terms`, `/refund-policy` finds no dead anchors (currently fails for `#contact` — must be fixed, see `specs/06`). |
-| AC-04 | Nav has exactly 6 links plus the "See Plans" CTA; there is no login/signup link anywhere. |
-| AC-50 | `/pricing` shows the three real tiers with correct prices/limits, and online payment appears on every tier's feature list (currently fails — see `specs/06` §4 Q1). |
-| AC-60 | `/checkout` completes a full plan-confirm → buyer-details → payment → confirmation flow, and the confirmation states the 24-hour setup promise using wording identical to `/pricing` and `/terms` (currently fails for the homepage/FAQ side — see `specs/06` §4 Q2). |
-| AC-61 | Checkout never shows a success state without a confirmed Razorpay payment (**currently fails — see `specs/06` §4 Q0, the highest-priority open item**). |
+| AC-03 | A crawl of `<a href>` across `/`, `/pricing`, `/request-setup`, `/about`, `/contact`, `/privacy`, `/terms`, `/refund-policy` finds no dead links or anchors. |
+| AC-04 | Nav has exactly 6 links, a "Log in" link to https://app.staypookie.com, and the "Request setup" CTA. No signup link, no login form. |
+| AC-50 | `/pricing` shows one plan, no ₹ amount, and online rent payment as coming soon. |
+| AC-60 | `/checkout?plan=growth` lands on `/request-setup`, and its button opens a prefilled email. |
 | AC-80 | `/terms`, `/privacy`, `/refund-policy` each return 200, reuse the shared header/footer, and each still shows its "placeholder — needs legal review" notice. |
 
 ## 14. Open questions (current, 2026-11-11)
@@ -301,14 +299,14 @@ Superseding the original OQ-1..OQ-14 (those were about whether a lead-capture ba
 
 | # | Question |
 |---|---|
-| Q0 | **Highest priority:** `/checkout` shows payment success without real server-side verification, and fakes success when Razorpay isn't configured — fix before this site can be trusted with real purchases. |
-| Q1 | Fix `/pricing`'s comparison table so online payment is listed on every tier. |
-| Q2 | Standardize the account-setup/login turnaround to 24 hours everywhere. |
-| Q3 | Replace the visible "Product Screenshot Placeholder" hero text with a real empty-state visual. |
+| Q0 | ~~`/checkout` confirms payment without verification.~~ Resolved 2026-12-27: checkout is deleted. |
+| Q1 | ~~Online payment listed on every tier in `/pricing`.~~ Resolved 2026-12-27. |
+| Q2 | ~~24-hour turnaround everywhere.~~ Resolved 2026-12-27. |
+| Q3 | ~~Visible placeholder text in the hero.~~ Resolved 2026-12-27. |
 | Q4 | Resolve `/refund` vs `/refund-policy` (remove the unlinked duplicate). |
 | Q5 | Replace the placeholder phone number with the real one. |
 | Q6 | Fix the footer copyright double-period typo. |
-| Q7 | Fix or repoint the `#contact` anchor. |
+| Q7 | ~~Repoint the `#contact` links.~~ Resolved 2026-12-27: they go to `/contact`. |
 | Q8 | Get real legal review of `/terms`, `/privacy`, `/refund-policy`. |
 | Q9 | Confirm whether `/api/lead` / the `earlyAccess` content block are still referenced; remove if dead. |
 | Q10 | Confirm bank/UPI reconciliation, document storage, utility billing, mobile app, Hindi support with the product team before claiming any of them. |

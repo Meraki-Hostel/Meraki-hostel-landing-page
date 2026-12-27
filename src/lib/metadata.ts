@@ -9,7 +9,7 @@ type PageMetadataInput = {
   description: string;
   /** Site-relative path, used for the canonical URL and og:url. */
   path: string;
-  /** Keep the page out of search results (checkout, thank-you). */
+  /** Keep the page out of search results (thank-you). */
   noindex?: boolean;
 };
 

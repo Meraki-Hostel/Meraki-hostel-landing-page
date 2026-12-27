@@ -1,5 +1,7 @@
 # 02 — UI/UX reference analysis
 
+> **Changed 2026-12-27.** The three tiers and `/checkout` are gone. The site now shows one plan with "Contact us for pricing" and an email-only `/request-setup` page. No payment is taken here, and "Log in" is a link to the real app. Where older text below says otherwise, `CLAUDE.md` and `specs/06` win.
+
 ## 0. Addendum (2026-11-11)
 
 **This document's reference is no longer Clarion Health alone.** §§1–21 below remain a valid competitive/structural capture of that one third-party site, kept for its still-useful observations (good and bad) about Clarion's own markup and CSS — but Clarion was never an audit of *this* site, and treating it as the only design reference let real problems in StayPookie's own shipped homepage go unrecorded. **§22 adds a second, independent reference: a first-party design audit of StayPookie's actual shipped homepage**, done by reading its real components and content (not Clarion's), covering things Clarion-comparison was never going to surface — section-template monotony, unused product photography, decorative status-tag overuse, CTA redundancy, and more. Read §22 as equally authoritative to §§1–21, not as a lesser addendum.
@@ -249,7 +251,7 @@ Unchanged — inset 1fr/1fr split, dark panel, stacked-grid crossfade so height 
 ### 9.2 Illustrations (Observed, Clarion)
 Unchanged Clarion observation (raster AVIF product-UI illustrations).
 
-StayPookie's real shipped previews are HTML/SVG, built in code, each still captioned "Illustrative preview · sample data" with obviously fictional Indian names and ₹ amounts — this principle is unchanged and still correctly implemented, with one known exception: the hero currently shows the **literal visible text** "Product Screenshot Placeholder" instead of a real illustrative preview, which is a bug, not a design choice (`specs/06` §4 Q3).
+StayPookie's real shipped previews are HTML/SVG, built in code, each still captioned "Illustrative preview · sample data" with obviously fictional Indian names and ₹ amounts — this principle is unchanged and applies to the hero too (its placeholder label was replaced on 2026-12-27).
 
 ### 9.3 Horizontal rail (Observed, Clarion)
 Unchanged — Clarion's scroll-jacked implementation rail (sticky-pin + Swiper, no dots/arrows/counter, GSAP/ScrollTrigger loaded twice and mostly unused).
@@ -346,7 +348,7 @@ The section map below is updated for the real, shipped CTAs and brand name. Trea
 | # | Section | Clarion pattern adapted (Observed) | How StayPookie adapts it (current) |
 |---|---|---|---|
 | 0 | Nav | Fixed white pill, logo left, centred links, CTA right, hamburger ≤991 with the CTA kept in the pill | 6 links (Home, Pricing, How it Works, FAQ, About, Contact) — more than the original 4, because Pricing and About are now real pages. CTA "See Plans" → `/pricing`. Mobile sheet with focus trap, Esc, body scroll lock. Text wordmark reads "StayPookie." |
-| 1 | Hero | Full-bleed dark band, bottom-anchored H1, white + ghost CTA pair | H1 "Run your hostel. Not your paperwork." CTAs "See Plans" (primary) and "See how it works" (ghost, same-page anchor). A product preview should rise out of the hero — currently shows a literal "Product Screenshot Placeholder" bug instead of a real illustrative preview (fix pending, `specs/06` §4). |
+| 1 | Hero | Full-bleed dark band, bottom-anchored H1, white + ghost CTA pair | H1 "Run your hostel. Not your paperwork." CTAs "See Plans" (primary) and "See how it works" (ghost, same-page anchor). A product preview rises out of the hero, labelled "Illustrative preview · sample data". |
 | 2 | Problem | Centred header + 2px left-rule list motif | Unchanged in spirit: 4 "where information lives today" pain items, no stats. |
 | 3 | Outcomes/features | 3 tinted cards with distinct mini-illustrations | "Know your occupancy / Track rent with clarity / Keep operations organized" or equivalent, now describing **live** capabilities in present tense, not "being built to" phrasing (`specs/01` §10). |
 | 4 | Platform tabs (if still present) | Inset split, dark panel, large serif tabs, stacked-grid crossfade | If this section exists on the current homepage, confirm its CTA is a single shared link rather than one per pane, and that tab copy describes real, live features. |
@@ -385,7 +387,7 @@ The original version of this document also listed ideas the Phase A analysis flo
 
 > "a Pricing link, 'Pay per occupied bed', '₹0 setup fee', 'Refund policy'... 'Paid via UPI ✓' chips and UPI/Razorpay/Cashfree/Tally/WhatsApp integration rows..."
 
-**This rejection is superseded and must not be followed today.** A pricing page, a refund policy, and "online payment via Razorpay" are now all real, live, required parts of this site (`specs/01` §7.2, `specs/06` §3.1/§4) — the rejection made sense only under the premise that no product or pricing existed yet, which was never actually true. Treat a Pricing link and Razorpay-related copy as **required**, not forbidden. The rest of that original list — a WhatsApp contact line, a "For: Boys' PG/Girls' PG" dropdown, Tally/bank integrations, a `+91`-only phone field with Gmail blocking, an IntersectionObserver entrance fade — is **still correctly rejected**, for reasons unrelated to the pricing mistake (no such integrations exist; the field-validation ideas were simply bad; and StayPookie's real shipped motion does now include an entrance effect, just not that specific Clarion-derived technique — see §14.2).
+**This rejection is superseded and must not be followed today.** A pricing page and a refund policy are now real, live parts of this site; online rent payment is coming soon and must not be shown as live (`specs/01` §7.2, `specs/06` §3.1/§4) — the rejection made sense only under the premise that no product or pricing existed yet, which was never actually true. Treat a Pricing link as **required**, not forbidden. The rest of that original list — a WhatsApp contact line, a "For: Boys' PG/Girls' PG" dropdown, Tally/bank integrations, a `+91`-only phone field with Gmail blocking, an IntersectionObserver entrance fade — is **still correctly rejected**, for reasons unrelated to the pricing mistake (no such integrations exist; the field-validation ideas were simply bad; and StayPookie's real shipped motion does now include an entrance effect, just not that specific Clarion-derived technique — see §14.2).
 
 ---
 
@@ -393,7 +395,7 @@ The original version of this document also listed ideas the Phase A analysis flo
 
 | # | Deviation | Reference behaviour (Observed) | Current StayPookie reality |
 |---|---|---|---|
-| 1 | UI-led hero instead of a photo | Full-bleed photo hero | Still the approach taken — a product-preview visual rather than a stock photo. Currently shipped with a bug (literal "Product Screenshot Placeholder" text instead of a real preview; `specs/06` §4). |
+| 1 | UI-led hero instead of a photo | Full-bleed photo hero | Still the approach taken — a product-preview visual rather than a stock photo. |
 | 2 | No logo marquee | 19 customer logos scrolling | Still correct — no real customers/logos exist to show, regardless of how real the product itself is. |
 | 3 | No scroll-pinned rail | Sticky pin + JS translate | Still correct — native scroll-snap, no scroll-hijacking. |
 | 4 | Per-tab media swap (if tabs are still used) | One static image for all tabs | Still the right idea if a tabbed section exists on the current homepage — confirm it's implemented that way. |
@@ -421,7 +423,7 @@ Unchanged — this entire section describes what the Clarion capture itself coul
 Updated: several of the original items are now resolved by real decisions; closed ones are marked so the list doesn't keep asking settled questions.
 
 1. ~~Imagery and brand colour/name~~ — **Resolved.** Brand name is "StayPookie," final. The real shipped palette is in `specs/05`, not a provisional indigo scheme. Imagery is still mostly illustrative/placeholder-pending (the hero bug in §9.2/§19 row 1) rather than licensed photography — that part is still genuinely open.
-2. ~~Onboarding reality~~ — **Resolved in principle, inconsistent in execution.** The real process is: buy on `/checkout`, get manually set up within 24 hours. The remaining open item is purely a copy-consistency bug (some pages still say "2 hours"/"day one") — tracked in `specs/06` §4 Q2, not a UX design question anymore.
+2. ~~Onboarding reality~~ — **Resolved.** The real process is: buy on `/checkout`, get manually set up within 24 hours. Copy is consistent since 2026-12-27.
 3. ~~Product scope (maintenance/complaints, multi-property)~~ — **Resolved.** Both are real, live features (`specs/06` §3.1) — no longer "Unknown," and should be shown as a selling point, not hedged.
 4. **Still open: Hindi/regional-language support.** Unconfirmed for both the real product and this site (`specs/06` §3.2) — this site ships English-only for now.
 5. **Still open, and worth re-checking against the live site rather than assuming either way:** whether the inactive-tab-opacity concern this document originally raised (Clarion's own .4 opacity failing large-text contrast on a dark panel) was ever relevant to StayPookie's shipped tabs component, given the tab section's exact current implementation wasn't independently re-verified in this documentation pass.

@@ -184,15 +184,6 @@ export function Features() {
                   </p>
                 </div>
               </div>
-
-              {/* Bottom Subtle Status Line */}
-              <div className="mt-6 pt-3.5 border-t border-line/60 flex items-center justify-between text-caption text-dust font-medium">
-                <span>Active in all paid tiers</span>
-                <span className="text-moss flex items-center gap-1">
-                  <span className="size-1.5 rounded-full bg-moss" />
-                  Live feature
-                </span>
-              </div>
             </article>
           ))}
         </div>

@@ -1,5 +1,7 @@
 # 03 · Technical architecture: StayPookie marketing & purchase site
 
+> **Changed 2026-12-27.** The three tiers and `/checkout` are gone. The site now shows one plan with "Contact us for pricing" and an email-only `/request-setup` page. No payment is taken here, and "Log in" is a link to the real app. Where older text below says otherwise, `CLAUDE.md` and `specs/06` win.
+
 | | |
 |---|---|
 | Status | **Documents the real, shipped site** (commits `c32ed7b` → `cabf640`), confirmed by direct file inspection on 2026-11-11 — not a Phase A plan for code that doesn't exist yet. |
@@ -25,7 +27,7 @@ The original version of this document described a **lead-capture-only** landing 
 |---|---|
 | Repository root | A real, built Next.js 16 app — not an empty folder. `package.json`, `src/`, `specs/`, `CLAUDE.md`, a real git history (`c32ed7b` → `cabf640`), `node_modules/`, `.next/` build output. |
 | Git | A real repository, with six commits documenting the build phases (see `specs/04`). |
-| Dependencies (from `package.json`, confirmed current) | `next@16.4.3`, `react@19.3.0`, `react-dom@19.3.0`, `zod@4.6.7` (the only extra runtime dependency — unchanged from the original plan). Dev: `typescript@^5`, `tailwindcss@^4` + `@tailwindcss/turbopack`, `eslint@^10.13.0` + `eslint-config-next@16.4.3`, `vitest@^5.0.5` + `@vitejs/plugin-react` + `jsdom` + Testing Library, `prettier@^3.9.10`, `@types/node@^22.20.5`. |
+| Dependencies (from `package.json`, confirmed current) | `next@16.5.3`, `react@19.3.0`, `react-dom@19.3.0`, `zod@4.6.7` (the only extra runtime dependency — unchanged from the original plan). Dev: `typescript@^5`, `tailwindcss@^4` + `@tailwindcss/turbopack`, `eslint@^10.13.0` + `eslint-config-next@16.5.3`, `vitest@^5.0.5` + `@vitejs/plugin-react` + `jsdom` + Testing Library, `prettier@^3.9.10`, `@types/node@^22.20.5`. |
 | Runtime | Node ≥20.9.0 (per `engines`). |
 | Routes (confirmed by file listing) | `/` (homepage), `/pricing`, `/checkout`, `/about`, `/contact`, `/privacy`, `/terms`, `/refund-policy`, **and `/refund`** (see §4 — likely a stray duplicate), plus `/api/lead` (legacy). |
 | Product (dashboard, API, database, auth) | **Does not exist in this repo, and never should** — it's the real, separate backend/frontend codebase. This repo has no product data of its own. |
@@ -38,12 +40,12 @@ The original version of this document described a **lead-capture-only** landing 
 
 | Package | Version | Kind | Notes |
 |---|---|---|---|
-| `next` | 16.4.3 | dep | App Router, `src/`, Turbopack default. |
+| `next` | 16.5.3 | dep | App Router, `src/`, Turbopack default. |
 | `react` / `react-dom` | 19.3.0 | dep | |
 | `zod` | 4.6.7 | dep | The only added runtime dependency — shared validation schema, originally built for the lead form, now the pattern to extend to checkout's buyer-details step. |
 | `typescript` | ^5 | dev | Strict mode, alias `@/*` → `./src/*`. |
 | `tailwindcss` + `@tailwindcss/turbopack` | ^4 | dev | CSS-first: tokens in `@theme` in `src/app/globals.css` (see `specs/05` — this is the real, shipped token file, not a sketch). |
-| `eslint` + `eslint-config-next` | ^10.13.0 / 16.4.3 | dev | Flat config. |
+| `eslint` + `eslint-config-next` | ^10.13.0 / 16.5.3 | dev | Flat config. |
 | `vitest` + `@vitejs/plugin-react` + `jsdom` + Testing Library | ^5.0.5 / current | dev | Unit/component/route-handler tests. |
 | `prettier` | ^3.9.10 | dev | |
 | `@types/node` | ^22.20.5 | dev | |
@@ -51,7 +53,7 @@ The original version of this document described a **lead-capture-only** landing 
 **Still deliberately excluded**, same as the original plan: UI kits, animation libraries, form libraries, icon fonts/CDNs, analytics SDKs, a CMS. Icons are inline SVG. This discipline held up through the real build.
 
 ### 2.2 What changed from the original "recommended" stack
-Nothing substantive — the real build landed on almost exactly what the original scratch-probe recommended (`next@16.4.3`, `react@19.3.0`, `zod@4.6.7`, the same dev-tool versions). The original document's verification work (the uppercase-scaffold-directory bug, the `@types/node`/vitest ERESOLVE conflict, the Newsreader `axes`/`weight` conflict) is accurate history of how this app was actually built and is kept below (§3) for that reason, even though its font-related findings (Newsreader) don't apply to the real shipped fonts (Fraunces/Figtree — see `specs/05` §4).
+Nothing substantive — the real build landed on almost exactly what the original scratch-probe recommended (`next@16.5.3`, `react@19.3.0`, `zod@4.6.7`, the same dev-tool versions). The original document's verification work (the uppercase-scaffold-directory bug, the `@types/node`/vitest ERESOLVE conflict, the Newsreader `axes`/`weight` conflict) is accurate history of how this app was actually built and is kept below (§3) for that reason, even though its font-related findings (Newsreader) don't apply to the real shipped fonts (Fraunces/Figtree — see `specs/05` §4).
 
 ---
 
@@ -77,7 +79,7 @@ src/
     page.tsx               # Homepage: composes sections (hero, problem, features, roles, how-it-works, pricing teaser, FAQ, final CTA)
     globals.css            # @theme tokens — the real shipped design system (specs/05)
     pricing/page.tsx        # Real 3-tier comparison + GST disclosure
-    checkout/page.tsx       # Plan confirm → buyer details → Razorpay → confirmation (853 lines; see §8.1 for a confirmed bug)
+    request-setup/page.tsx  # Prefilled-email setup request; /checkout redirects here
     about/page.tsx
     contact/page.tsx
     privacy/page.tsx        # Draft, marked "needs legal review"
@@ -106,7 +108,7 @@ src/
 | Route | Rendering (expected) | Notes |
 |---|---|---|
 | `/` | Static prerender | Homepage. |
-| `/pricing` | Static prerender (no reason it needs to be dynamic) | 3-tier comparison; has the "online payment Portfolio-only" bug (`specs/06` §4 Q1). |
+| `/pricing` | Static prerender | One plan; feature list read from the homepage cards. |
 | `/checkout` | **Should be a mix of static shell + dynamic/server-verified payment step; currently appears to be entirely client-rendered** (`"use client"`), with no server route backing payment confirmation at all — see §8.1. This is a real architecture gap, not a rendering-mode nuance. |
 | `/about`, `/contact` | Static prerender | `/contact`'s form destination/behaviour wasn't independently verified in this pass. |
 | `/privacy`, `/terms`, `/refund-policy` | Static prerender | Each correctly marked as a legal-review draft. |

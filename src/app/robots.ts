@@ -6,8 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // /checkout and /thank-you are kept out of search with noindex, which
-      // crawlers can only see if they are allowed to fetch the page.
+      // /thank-you is kept out of search with noindex, which crawlers can
+      // only see if they are allowed to fetch the page.
       disallow: "/api/",
     },
     sitemap: absoluteUrl("/sitemap.xml"),

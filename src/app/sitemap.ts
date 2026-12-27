@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site-url";
 
-/** Indexable pages only: /checkout and /thank-you are noindex and left out on purpose. */
+/** Indexable pages only: /thank-you is noindex and left out on purpose. */
 export const SITEMAP_PATHS = [
   "/",
   "/pricing",
+  "/request-setup",
   "/about",
   "/contact",
   "/privacy",

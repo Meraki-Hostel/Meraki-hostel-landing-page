@@ -13,7 +13,7 @@ export default function NotFound() {
           Back to {brand.name}
         </ButtonLink>
         <ButtonLink href="/pricing" variant="outline">
-          See Plans
+          See pricing
         </ButtonLink>
         <ButtonLink href="/contact" variant="outline">
           Contact us

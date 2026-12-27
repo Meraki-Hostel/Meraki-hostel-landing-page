@@ -4,8 +4,7 @@ import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata = pageMetadata({
   title: "Refund & Cancellation Policy",
-  description:
-    "Refund and cancellation terms for StayPookie subscription plans.",
+  description: "Refund and cancellation terms for StayPookie subscriptions.",
   path: "/refund-policy",
 });
 

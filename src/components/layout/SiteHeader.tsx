@@ -19,7 +19,7 @@ const DESKTOP_QUERY = "(min-width: 62rem)";
  * Shared Site Header
  * - Logo wordmark in warm serif Fraunces
  * - Nav links: Home, Pricing, How it Works, FAQ, About, Contact
- * - CTA button: "See Plans"
+ * - "Log in" link to the app, and the "Request setup" CTA button
  * - Mobile responsive drawer sheet with focus trapping and accessible ARIA attributes
  * - Card radius 1.125rem, button radius 0.75rem, soft layered shadows
  */
@@ -123,7 +123,7 @@ export function SiteHeader({
               <li key={link.label}>
                 <a
                   href={href(link.href)}
-                  className="inline-flex min-h-11 items-center rounded-btn px-3.5 py-2 font-body text-body font-medium text-bark no-underline transition-colors duration-(--dur-ui) ease-standard hover:bg-clay-100 hover:text-clay-600 focus-visible:rounded-btn"
+                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-btn px-2.5 py-2 xl:px-3.5 font-body text-body font-medium text-bark no-underline transition-colors duration-(--dur-ui) ease-standard hover:bg-clay-100 hover:text-clay-600 focus-visible:rounded-btn"
                 >
                   {link.label}
                 </a>
@@ -134,6 +134,12 @@ export function SiteHeader({
 
         {/* Right CTA & Mobile Toggle */}
         <div className="flex items-center gap-2">
+          <a
+            href={brand.login.href}
+            className="hidden min-h-11 items-center rounded-btn px-3 py-2 font-body text-body font-medium text-bark no-underline transition-colors duration-(--dur-ui) ease-standard hover:bg-clay-100 hover:text-clay-600 sm:inline-flex"
+          >
+            {brand.login.label}
+          </a>
           <a
             href={href(cta.href)}
             className="btn btn-primary hidden rounded-btn font-medium sm:inline-flex"
@@ -202,6 +208,13 @@ export function SiteHeader({
           className="btn btn-primary mt-3 w-full justify-center font-medium sm:hidden"
         >
           {cta.label}
+        </a>
+        <a
+          href={brand.login.href}
+          onClick={() => close(false)}
+          className="btn btn-outline mt-2 w-full justify-center font-medium sm:hidden"
+        >
+          {brand.login.label}
         </a>
       </div>
     </header>

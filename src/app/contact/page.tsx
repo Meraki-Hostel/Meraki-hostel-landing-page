@@ -5,7 +5,7 @@ import { ContactForm } from "./ContactForm";
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Questions about plans, onboarding or support? Message the StayPookie team and we reply within 24 hours.",
+    "Questions about features, pricing, setup or support? Email the StayPookie team and we reply within 24 hours.",
   path: "/contact",
 });
 

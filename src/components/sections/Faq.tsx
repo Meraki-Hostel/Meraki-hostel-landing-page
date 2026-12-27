@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/Icon";
  * - 5 confident, factually correct items
  * - All exist and work today (rooms/beds/rent/complaints/leave/visitors/maintenance)
  * - Confirms owners manage multiple properties from one account
- * - Confirms online rent payment is live via Razorpay
+ * - Says online rent payment is coming soon, never live (specs/06 §3.1)
  * - Zero hedging, zero "isn't available yet"
  * - Native accessible <details>/<summary> with smooth chevron rotation
  * - Tokens-only, rename-safe

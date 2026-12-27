@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      {/* 1. Hero Section (staggered page-load animation + labeled product screenshot) */}
+      {/* 1. Hero Section (staggered page-load animation + real app screenshots) */}
       <Hero />
 
       {/* 2. Problem Section (scroll-triggered staggered pain-point cards) */}
@@ -29,10 +29,10 @@ export default function Home() {
       {/* 4. Built For Every Role (Owner, Manager/Warden, Student) */}
       <Roles />
 
-      {/* 5. How It Works Section (4 steps ending with CTA to Pricing) */}
+      {/* 5. How It Works Section (4 steps ending with a Request setup CTA) */}
       <HowItWorks />
 
-      {/* 6. Pricing Teaser (compact 3-card summary: Starter, Growth, Portfolio) */}
+      {/* 6. Pricing Teaser (one plan, "Contact us for pricing") */}
       <PricingTeaser />
 
       {/* 7. FAQ Section (5 confident, factually correct live items) */}
@@ -66,7 +66,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. Final CTA Section (one line restating outcome, one button -> Pricing) */}
+      {/* 9. Final CTA Section (one line restating outcome, one button -> Request setup) */}
       <FinalCta />
     </>
   );

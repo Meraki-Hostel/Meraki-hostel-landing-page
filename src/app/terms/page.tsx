@@ -5,7 +5,7 @@ import { LegalPage } from "@/components/legal/LegalPage";
 export const metadata = pageMetadata({
   title: "Terms of Service",
   description:
-    "The terms that govern purchasing, subscribing to and using StayPookie hostel and PG management software.",
+    "The terms that govern setting up, subscribing to and using StayPookie hostel and PG management software.",
   path: "/terms",
 });
 

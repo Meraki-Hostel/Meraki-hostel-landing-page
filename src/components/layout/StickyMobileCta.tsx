@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { brand } from "@/config/brand";
 import { ButtonLink } from "@/components/ui/Button";
 
-/** Pages where a persistent "buy" prompt makes sense. Never on checkout, the
- * contact form, legal pages or pricing (which already is the plan list). */
+/** Pages where a persistent "Request setup" prompt makes sense. Never on the
+ * request page itself, the contact form, legal pages or pricing. */
 const SHOW_ON = new Set(["/", "/about"]);
 
 /** Appears once the hero has scrolled away, on phones only (below the md breakpoint). */

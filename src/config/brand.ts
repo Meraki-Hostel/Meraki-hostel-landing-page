@@ -22,14 +22,19 @@ export const brand = {
     { label: "Contact", href: "/contact" },
   ] as const satisfies readonly NavLink[],
   primaryCta: {
-    label: "See Plans",
-    href: "/pricing",
+    label: "Request setup",
+    href: "/request-setup",
   } as const satisfies NavLink,
   secondaryCta: {
     label: "How it Works",
     href: "#how-it-works",
   } as const satisfies NavLink,
-  submitLabel: "Choose Plan",
+  submitLabel: "Send request",
+  /** Sign-in lives in the real app. This site only links to it. */
+  login: {
+    label: "Log in",
+    href: "https://app.staypookie.com",
+  } as const satisfies NavLink,
   footerLegal: [
     { label: "Terms", href: "/terms" },
     { label: "Privacy", href: "/privacy" },

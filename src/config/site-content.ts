@@ -2,11 +2,17 @@ import { brand } from "@/config/brand";
 import type { IconName } from "@/components/ui/Icon";
 
 // All landing-page copy and illustrative sample data (specs/01 §7, §9).
-// Product statements use intent phrasing: nothing here is live yet (specs/06).
+// Every product statement must match specs/06.
 
 const name = brand.name;
 
 export const PREVIEW_CAPTION = "Illustrative preview · sample data";
+/** Hero screenshots are the real app, so they are not "illustrative". */
+export const SCREENSHOT_CAPTION =
+  "Real StayPookie screens, shown with test data. Resident names are hidden.";
+const ONLINE_RENT =
+  "Online rent payment is coming soon. Today, managers record payments and residents get PDF receipts.";
+const REQUEST_SETUP = { label: "Request setup", href: "/request-setup" };
 export const SAMPLE_PROPERTY = "Sample: Example Residency (demo)";
 
 // ---------- Illustrative sample data (fictional people, fictional amounts) ----------
@@ -125,11 +131,10 @@ export const content = {
       "Manual rent tracking and zero visibility across properties belong in the past.",
     headlineResolution:
       "Run every bed, rent payment, and tenant record with complete clarity.",
-    lead: "Built specifically for hostel and PG owners across India. Choose your plan, and our team configures your property, rooms, and billing records directly so you are operational on day one.",
-    primaryCta: { label: "See Plans", href: "/pricing" },
+    lead: "Built specifically for hostel and PG owners across India. Request setup, and our team adds your property, rooms and rent records for you and emails your login within 24 hours of payment.",
+    primaryCta: REQUEST_SETUP,
     secondaryCta: { label: "See how it works", href: "#how-it-works" },
-    previewLabel: "Live Owner Dashboard · Real Property Overview",
-    previewCaption: "Product Screenshot Placeholder",
+    previewCaption: SCREENSHOT_CAPTION,
     tickerLabel: "Core Capabilities",
     ticker: [
       "Rooms",
@@ -156,6 +161,7 @@ export const content = {
         title: "Rent tracked across three WhatsApp groups",
         body: "Screenshots of UPI transfers pile up in personal chats. You spend the first ten days of every month matching bank credits to tenant names, while unrecorded dues slip through the cracks.",
         tag: "Delayed collections",
+        answer: "One rent ledger for every resident",
         accent: "brick" as const,
       },
       {
@@ -164,6 +170,7 @@ export const content = {
         title: "No idea which beds are free without walking the halls",
         body: "When an enquiry walks in, you have to call your warden, check a paper register, or physically check room keys. Empty beds sit vacant for days because nobody has an accurate headcount.",
         tag: "Lost vacancy revenue",
+        answer: "Free beds shown room by room",
         accent: "amber" as const,
       },
       {
@@ -172,6 +179,7 @@ export const content = {
         title: "No record of who approved what",
         body: "Security deposit refunds, notice periods, and maintenance agreements live in verbal promises or scattered notes. When staff changes or a tenant vacates, you are left with awkward arguments and zero proof.",
         tag: "Disputed deposits",
+        answer: "Refunds and approvals logged by name",
         accent: "slate-ink" as const,
       },
     ],
@@ -255,7 +263,7 @@ export const content = {
         eyebrow: "Predictable Cashflow",
         title: "Billing",
         description:
-          "Clear rent ledgers, automated invoices, and fast payment reconciliation without awkward conversations.",
+          "Clear rent ledgers, automatic monthly charges, and a receipt for every payment.",
         cards: [
           {
             id: "automatic-rent",
@@ -263,10 +271,20 @@ export const content = {
             outcome:
               "Never calculate rent amounts by hand on the 1st of the month.",
             mechanism:
-              "Recurring invoices generate automatically on the 1st based on assigned room rates, sharing tiers, and join dates.",
+              "Each month's rent is raised automatically from the resident's agreed rate, and pro-rated for anyone who joins mid-month.",
             icon: "rupee" as IconName,
-            tag: "Recurring Invoicing",
+            tag: "Monthly Rent",
             accent: "moss" as const,
+          },
+          {
+            id: "rent-reminders",
+            title: "Automatic Rent Reminders",
+            outcome: "Stop chasing residents for rent one by one.",
+            mechanism:
+              "Residents with unpaid rent get a reminder in the app 2 days before the due date, then 3 and 10 days after it. Managers can also send one at any time.",
+            icon: "bell" as IconName,
+            tag: "Before & After Due Date",
+            accent: "slate-ink" as const,
           },
           {
             id: "late-fees",
@@ -274,40 +292,39 @@ export const content = {
             outcome:
               "Encourage punctual payments without uncomfortable arguments.",
             mechanism:
-              "Configurable grace periods automatically apply flat or per-day overdue penalties when rent passes the due date.",
+              "Set one flat fee and a grace period. The fee is added once to rent that's still unpaid after that, and stays off until you turn it on.",
             icon: "warning" as IconName,
-            tag: "Configurable Penalties",
+            tag: "Flat Late Fee",
             accent: "amber" as const,
           },
           {
-            id: "razorpay-payments",
-            title: "Online Payment via Razorpay",
-            outcome:
-              "Residents clear dues in seconds from their phones without sending UPI screenshots.",
+            id: "online-rent",
+            title: "Online Rent Payment",
+            outcome: "Online rent payment is coming soon.",
             mechanism:
-              "Integrated Razorpay payment gateway accepts UPI, debit/credit cards, and net banking with instant transaction confirmation.",
+              "Today, managers record payments and residents get PDF receipts.",
             icon: "creditCard" as IconName,
-            tag: "UPI & Cards",
+            tag: "Coming Soon",
             accent: "slate-ink" as const,
           },
           {
             id: "deposits-refunds",
             title: "Deposits & Refunds",
             outcome:
-              "Eliminate move-in and check-out disputes over advance money.",
+              "Settle move-out deposits from a written record, not from memory.",
             mechanism:
-              "Dedicated security deposit ledger tracks initial deposit receipts, approved maintenance deductions, and final payout records.",
+              "Each deposit is its own charge in the ledger. Record a full or partial refund with the amount and the reason.",
             icon: "shield" as IconName,
-            tag: "Deposit Balance",
+            tag: "Deposit Record",
             accent: "moss" as const,
           },
           {
             id: "pdf-receipts",
             title: "PDF Receipts",
             outcome:
-              "Provide residents and parents with verified payment records immediately.",
+              "Give residents a payment record they can share with their parents.",
             mechanism:
-              "One-click digital PDF receipts complete with transaction IDs, property GST details, and timestamps are generated instantly.",
+              "Every recorded payment has a downloadable PDF receipt with its number, date, method and reference.",
             icon: "fileText" as IconName,
             tag: "Downloadable PDF",
             accent: "slate-ink" as const,
@@ -319,15 +336,15 @@ export const content = {
         eyebrow: "On-Ground Control",
         title: "Operations",
         description:
-          "Keep staff coordinated, assets accounted for, and properties safe without paper logbooks.",
+          "Keep requests, repairs, visitors and stock on record without paper logbooks.",
         cards: [
           {
             id: "complaints",
-            title: "Complaints & Maintenance",
+            title: "Complaints",
             outcome:
               "Fix plumbing, electrical, and room issues before residents get frustrated.",
             mechanism:
-              "In-app ticket tracking organizes requests by category, sets priority levels, and logs staff resolution timestamps.",
+              "Residents raise a complaint with a category and up to three photos or short videos. You assign it to staff, and every status change is recorded.",
             icon: "wrench" as IconName,
             tag: "Ticket Tracker",
             accent: "brick" as const,
@@ -335,55 +352,61 @@ export const content = {
           {
             id: "leave-requests",
             title: "Leave Requests",
-            outcome:
-              "Always know who is on campus and who is away without paper registers.",
+            outcome: "Know who has approved leave without a paper register.",
             mechanism:
-              "Digital student out-pass applications capture departure dates, return times, emergency contact alerts, and warden approval status.",
+              "Residents apply with dates, destination, contact number and reason. The warden is notified and approves or rejects, and the resident gets the decision.",
             icon: "calendar" as IconName,
-            tag: "Digital Pass",
+            tag: "Leave Approval",
             accent: "amber" as const,
           },
           {
             id: "visitors",
             title: "Visitor Logs",
-            outcome:
-              "Protect your property gates without messy paper visitor books.",
+            outcome: "Keep a clear visitor record without a paper book.",
             mechanism:
-              "Fast check-in logs visitor name, photo ID, contact details, host resident room number, and exit timestamps.",
+              "Residents request visits ahead, or staff log walk-ins, with name, phone, relation, purpose, and check-in and check-out times.",
             icon: "users" as IconName,
-            tag: "Gate Security",
+            tag: "Visitor Record",
             accent: "slate-ink" as const,
           },
           {
-            id: "routine-maintenance",
-            title: "Maintenance Schedules",
-            outcome:
-              "Prevent sudden breakdowns and preserve property equipment value.",
+            id: "student-documents",
+            title: "Student Documents",
+            outcome: "See whose paperwork is complete and whose is missing.",
             mechanism:
-              "Preventative schedules track air conditioners, water purifiers, lift inspections, and generator routine servicing.",
+              "Residents upload their ID proof, rent agreement, police verification and other papers. You mark each one verified, or reject it with a reason, and the resident is notified.",
+            icon: "fileText" as IconName,
+            tag: "Verification",
+            accent: "moss" as const,
+          },
+          {
+            id: "maintenance-tickets",
+            title: "Maintenance Tickets",
+            outcome: "Follow every repair from report to completion.",
+            mechanism:
+              "Log each job with a category, location and priority, assign staff or a vendor, and compare estimated with actual cost.",
             icon: "layout" as IconName,
-            tag: "Asset Care",
+            tag: "Repair Costs",
             accent: "moss" as const,
           },
           {
             id: "inventory",
-            title: "Inventory & Assets",
-            outcome:
-              "Never lose track of mattresses, keys, or consumable supplies.",
+            title: "Inventory",
+            outcome: "Know what's in the store room and what's running low.",
             mechanism:
-              "Asset registry tracks per-room furniture allocations, appliance serial numbers, and store room inventory levels.",
+              "Track the quantity and unit cost of each item, record stock in and out, and see which items have reached their reorder level.",
             icon: "box" as IconName,
-            tag: "Asset Registry",
+            tag: "Stock Levels",
             accent: "slate-ink" as const,
           },
         ],
       },
       {
         id: "communication",
-        eyebrow: "Instant Broadcasts",
+        eyebrow: "Notices & Alerts",
         title: "Communication",
         description:
-          "Keep residents, wardens, and staff aligned with clear, targeted announcements.",
+          "Keep residents, wardens and staff informed, and hear back from residents.",
         cards: [
           {
             id: "targeted-notices",
@@ -391,31 +414,51 @@ export const content = {
             outcome:
               "Deliver important updates to the right residents without spamming everyone.",
             mechanism:
-              "Filtered announcement broadcasts publish to specific wings, floors, room types, or the entire property instantly.",
+              "Publish a notice to the whole property, or only to the floors or rooms you choose, and see how many residents have read it.",
             icon: "bell" as IconName,
-            tag: "Segmented Broadcast",
+            tag: "By Floor or Room",
             accent: "slate-ink" as const,
           },
           {
             id: "emergency-alerts",
-            title: "Emergency Alerts",
+            title: "Resident SOS Alerts",
             outcome:
-              "Broadcast urgent security or safety announcements within seconds.",
+              "Know about an emergency as soon as a resident reports it.",
             mechanism:
-              "High-priority banners pin directly to student screens with push notifications and audible warden alerts.",
+              "A resident raises a medical, fire or security alert with their location. The property's managers and the owner are notified. When staff acknowledge it, the resident is told help is on the way, and the alert stays open until it is resolved.",
             icon: "warning" as IconName,
             tag: "High Priority",
             accent: "brick" as const,
           },
           {
+            id: "events",
+            title: "Events",
+            outcome: "Let every resident know what's on and where.",
+            mechanism:
+              "Schedule an event with its date, time, place and capacity. Residents see it in their portal and are notified if it's cancelled.",
+            icon: "calendar" as IconName,
+            tag: "Hostel Events",
+            accent: "amber" as const,
+          },
+          {
+            id: "feedback",
+            title: "Resident Feedback",
+            outcome: "Hear what residents think before they move out.",
+            mechanism:
+              "Residents rate food, cleanliness, staff, internet and more from 1 to 5 stars with a comment, by name or anonymously. You see the average for each category.",
+            icon: "star" as IconName,
+            tag: "Star Ratings",
+            accent: "moss" as const,
+          },
+          {
             id: "staff-management",
             title: "Staff Management",
             outcome:
-              "Ensure wardens, security guards, and housekeeping teams know their daily priorities.",
+              "See who works at each property, in which role and on which shift.",
             mechanism:
-              "Role-based duty checklists, shift attendance logs, and property-specific task assignments.",
+              "One staff directory covers wardens, security, housekeeping, cooks and more. Assign complaints and maintenance tickets to the right person.",
             icon: "users" as IconName,
-            tag: "Role Assignments",
+            tag: "Staff Directory",
             accent: "moss" as const,
           },
         ],
@@ -425,7 +468,7 @@ export const content = {
   roles: {
     eyebrow: "Strict Role Scoping",
     title: "Built for every role",
-    lead: "Data stays strictly scoped to each person's responsibilities. This is a real trust signal — everyone sees only what they need to do their job.",
+    lead: "Data stays strictly scoped to each person's responsibilities. Everyone sees only what they need to do their job.",
     columns: [
       {
         id: "owner",
@@ -436,13 +479,13 @@ export const content = {
         scopeStatement:
           "Complete financial and occupancy oversight across single or multiple properties.",
         whatTheySee: [
-          "Consolidated revenue, collection percentage, and pending dues across all buildings",
-          "Real-time occupancy rates, vacant bed counts, and branch capacity",
-          "Property-wise manager performance metrics and verified operational logs",
-          "Comprehensive financial reports, tax summaries, and audit trail exports",
+          "Rent expected, rent collected and arrears across all properties",
+          "Occupancy rates and vacant beds for each property",
+          "Properties compared side by side, including open complaints",
+          "Monthly trends, with dues and transactions you can export as CSV",
         ],
         restrictedBoundary:
-          "Never cluttered with daily repair chats or routine night-out leave submissions.",
+          "Leave-request alerts stay off unless the owner turns them on.",
       },
       {
         id: "warden",
@@ -454,9 +497,10 @@ export const content = {
           "Smooth on-ground execution, instant room visibility, and calm daily property management.",
         whatTheySee: [
           "Live floor-wise bed allocation map for their assigned property only",
-          "Daily tenant check-in verification, move-outs, and rent due follow-ups",
-          "Maintenance tickets, cleaning assignments, and complaint resolution logs",
-          "Digital visitor entries, student leave approvals, and curfew attendance",
+          "Admissions, move-outs, payments and rent reminders",
+          "Maintenance tickets and complaints, assigned to staff and tracked",
+          "Visitor check-ins, leave approvals and document verification",
+          "Resident SOS alerts to acknowledge and resolve",
         ],
         restrictedBoundary:
           "Strictly scoped to their assigned building; zero access to other properties or owner banking credentials.",
@@ -464,17 +508,18 @@ export const content = {
       {
         id: "student",
         title: "Student / Resident",
-        tagline: "Pays rent, raises complaints, requests leave, reads notices",
+        tagline: "Sees dues, raises complaints, requests leave, reads notices",
         badge: "Personal Account Scope",
         accent: "moss" as const,
         scopeStatement:
-          "Frictionless living experience with transparent personal records and zero verbal disputes.",
+          "A clear personal record of rent, requests and notices.",
         whatTheySee: [
           "Their personal room/bed allocation and agreed monthly rate breakdown",
-          "Instant Razorpay rent payment button with automated PDF receipts",
-          "One-tap complaint tracker with live repair updates and photo proof",
-          "Digital leave request form with approval status and parent alert records",
-          "Official property notices and emergency announcements",
+          "Rent dues, payment history and PDF receipts",
+          "Complaints with photos or video, and a notification when the status changes",
+          "Leave and visitor requests with their approval status",
+          "Notices and events, documents to upload, and feedback with star ratings",
+          "An SOS alert to managers and the owner",
         ],
         restrictedBoundary:
           "Sees strictly their personal account; zero access to other tenants' dues, phone numbers, or property financial data.",
@@ -489,9 +534,9 @@ export const content = {
       {
         step: "01",
         title: "Add your property",
-        outcome: "Map your layout accurately in minutes.",
+        outcome: "Send us your layout and we map it for you.",
         description:
-          "Input your building floors, rooms, and bed configurations (single, double, triple, or dorm sharing) with custom monthly rates.",
+          "Tell us your floors, rooms and bed sharing (single, double, triple or quad) with monthly rates. Our team adds them for you.",
         icon: "building" as IconName,
         tag: "Layout Setup",
       },
@@ -509,7 +554,7 @@ export const content = {
         title: "Billing and requests run themselves",
         outcome: "Put rent tracking and operations on autopilot.",
         description:
-          "Recurring rent invoices generate on the 1st, residents pay via Razorpay with instant PDF receipts, and maintenance tickets route directly to wardens.",
+          "Rent is raised automatically each month, every recorded payment gets a PDF receipt, and complaints reach the property's warden directly.",
         icon: "creditCard" as IconName,
         tag: "Automation",
       },
@@ -632,43 +677,51 @@ export const content = {
       consentLink: "privacy notice",
     },
   },
-  pricingTeaser: {
-    eyebrow: "Transparent Pricing",
-    title: "Simple plans for every property scale.",
-    lead: "Choose your tier. Every plan includes dedicated account setup by our team.",
-    plans: [
+  pricing: {
+    title: "One plan. Every feature included.",
+    lead: "Every hostel and PG gets the same product, whatever its size. Tell us about yours and we'll reply within 24 hours.",
+    priceLabel: "Contact us for pricing",
+    priceNote:
+      "No tiers to compare and no features held back. Our team sets up your account for you.",
+    includedTitle: "What's included",
+    alsoIncluded:
+      "Also included: room and bed occupancy, resident admission and move-out, every property in one owner account, property comparison and monthly trends, CSV exports, account setup by our team, and email support.",
+    onlineRentNote: ONLINE_RENT,
+    setupNote:
+      "After payment, our team sets up your account and emails your login within 24 hours. No payment is taken on this site.",
+    cta: REQUEST_SETUP,
+  },
+  requestSetup: {
+    title: "Request setup",
+    lead: "Email us a few details about your hostel or PG. We reply within 24 hours with your price and next steps. No payment is taken on this site.",
+    detailsTitle: "What to send us",
+    details: [
+      "Your name",
+      "Hostel or PG name",
+      "City",
+      "Number of properties",
+      "Total number of beds",
+      "Best number to reach you (optional)",
+    ],
+    emailSubject: "Request setup",
+    emailIntro: `Hello, I'd like to set up ${name} for my hostel or PG.`,
+    emailButton: "Email your request",
+    emailFallback:
+      "The button opens your email app with these details ready to fill in. If it doesn't open, write to",
+    steps: [
       {
-        id: "starter",
-        name: "Starter",
-        price: "₹1,999",
-        cadence: "/ month",
-        tagline:
-          "2 properties, 120 beds, 10 staff. Rooms, beds, rent ledger, receipts, complaints, and notices.",
-        popular: false,
+        title: "We reply within 24 hours",
+        body: "We answer your questions and confirm your price and how to pay.",
       },
       {
-        id: "growth",
-        name: "Growth",
-        price: "₹4,999",
-        cadence: "/ month",
-        tagline:
-          "6 properties, 400 beds, 40 staff. Everything in Starter, plus leave/visitor management, maintenance/inventory, and owner analytics.",
-        popular: true,
+        title: "You send us your property details",
+        body: "Your room layout, sharing types, monthly rates and resident list.",
       },
       {
-        id: "portfolio",
-        name: "Portfolio",
-        price: "₹14,999",
-        cadence: "/ month",
-        tagline:
-          "25 properties, 2,500 beds, 250 staff. Everything in Growth, plus online rent collection and priority support.",
-        popular: false,
+        title: "We set up your account",
+        body: "Our team adds everything for you and emails your login within 24 hours of payment.",
       },
     ],
-    cta: {
-      label: "View full plans",
-      href: "/pricing",
-    },
   },
   faq: {
     eyebrow: "Clear Answers",
@@ -677,33 +730,30 @@ export const content = {
     items: [
       {
         q: `What operations does ${name} manage?`,
-        a: `${name} manages your entire daily property workflow: room and bed occupancy, automated monthly rent invoicing, maintenance and complaint tickets, digital leave out-passes, visitor gate logs, and asset inventory — all unified in one live system.`,
+        a: `${name} manages your entire daily property workflow: room and bed occupancy, automatic monthly rent, complaints and maintenance tickets, leave requests, visitor records, student documents, events, resident feedback and inventory — all unified in one live system.`,
       },
       {
         q: "Can I manage multiple properties from one account?",
-        a: "Yes. Owners already manage multiple hostel buildings and PG branches from a single account. You can monitor occupancy, collections, and staff performance across your entire portfolio from one central dashboard.",
+        a: "Yes. One owner account covers all your hostels and PGs. You can compare occupancy, rent collected and open complaints for every property from one dashboard.",
       },
       {
-        q: "How does online rent payment via Razorpay work?",
-        a: "Online rent payment is live via Razorpay. Residents receive direct payment links to clear their monthly dues via UPI, debit/credit cards, or net banking. Transactions are logged immediately with verified timestamps, and downloadable PDF receipts are generated automatically for tenants and parents.",
+        q: "Can residents pay rent online?",
+        a: ONLINE_RENT,
       },
       {
         q: "How do wardens and residents access the platform?",
-        a: `${name} provides dedicated role-scoped access for every user. Wardens manage daily check-ins, complaints, and visitor logs on their property dashboard, while students use a lightweight personal portal to view dues, submit repair requests, apply for leave, and read notices.`,
+        a: `${name} provides dedicated role-scoped access for every user. Wardens manage residents, complaints, leave and visitors on their property dashboard, while students use a lightweight personal portal to view dues, submit repair requests, apply for leave, and read notices.`,
       },
       {
-        q: "How does account onboarding work once I choose a plan?",
-        a: "There is no confusing self-serve configuration. Once you select a paid plan, our operations team connects with you within two hours to collect your room layouts, sharing formats, and resident lists. We personally configure your account so you are operational on day one.",
+        q: "How do I get started?",
+        a: "Request setup by email. We reply within 24 hours and confirm your price. There is nothing to configure yourself: after payment, our team collects your room layout, sharing types and resident list, sets up your account, and emails your login within 24 hours.",
       },
     ],
   },
   finalCta: {
     headline:
       "Run every room, rent rupee, and tenant request with total clarity.",
-    cta: {
-      label: "See Plans & Pricing",
-      href: "/pricing",
-    },
+    cta: REQUEST_SETUP,
   },
   footer: {
     columns: [

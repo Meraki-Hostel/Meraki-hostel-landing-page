@@ -132,9 +132,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/pricing" className={linkClass}>
-                    Assisted Onboarding
+                  <Link href={brand.primaryCta.href} className={linkClass}>
+                    {brand.primaryCta.label}
                   </Link>
+                </li>
+                <li>
+                  <a href={brand.login.href} className={linkClass}>
+                    {brand.login.label}
+                  </a>
                 </li>
               </ul>
             </div>

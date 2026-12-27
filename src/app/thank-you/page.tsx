@@ -12,8 +12,7 @@ export const metadata = pageMetadata({
 
 /**
  * Landing page after the contact form is delivered. It deliberately says
- * nothing about payment: a payment is confirmed only inside /checkout, after
- * Razorpay confirms it, never from a URL anyone could open.
+ * nothing about payment: no payment is taken on this site.
  */
 export default function ThankYouPage() {
   return (
@@ -28,12 +27,12 @@ export default function ThankYouPage() {
           </h1>
           <p className="mt-4 font-body text-lead text-bark leading-relaxed">
             We&rsquo;ll reply using the email or number you gave us within 24
-            hours. In the meantime you can look at how {brand.name} works or
-            compare plans.
+            hours. In the meantime you can look at how {brand.name} works or see
+            what&rsquo;s included.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href="/pricing" variant="primary" size="lg">
-              See Plans
+              See pricing
             </ButtonLink>
             <ButtonLink href="/" variant="outline" size="lg">
               Back to home

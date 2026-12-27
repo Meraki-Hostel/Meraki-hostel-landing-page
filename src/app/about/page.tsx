@@ -45,16 +45,16 @@ export default function AboutPage() {
           </h2>
           <p className="font-body text-body text-bark leading-relaxed">
             Running a hostel or PG in India involves unique day-to-day
-            realities: varied sharing formats (single, double, triple, dorm),
-            split security deposits, month-start collection rushes, night-out
-            curfew approvals, and high tenant turnover.
+            realities: varied sharing formats (single, double, triple, quad),
+            split security deposits, month-start collection rushes, leave
+            approvals, and high tenant turnover.
           </p>
           <p className="font-body text-body text-bark leading-relaxed">
             {brand.name} replaces scattered WhatsApp groups, paper registers,
             and personal UPI screenshot matching with a purpose-built platform.
             Every room and bed is accounted for, monthly rent cycles generate
-            automatically, payments are logged with verified timestamps and PDF
-            receipts, and daily operations stay calm.
+            automatically, managers record payments, residents get PDF receipts,
+            and daily operations stay calm.
           </p>
         </section>
 
@@ -93,9 +93,9 @@ export default function AboutPage() {
                 Wardens & Managers
               </h3>
               <p className="mt-2 font-body text-small text-dust leading-relaxed">
-                For on-ground property staff who manage daily check-ins, resolve
-                maintenance tickets, review digital leave requests, log gate
-                visitors, and coordinate room cleaning.
+                For on-ground property staff who admit residents, resolve
+                complaints and maintenance tickets, review leave requests, and
+                check visitors in and out.
               </p>
             </div>
 
@@ -106,9 +106,8 @@ export default function AboutPage() {
                 Students & Residents
               </h3>
               <p className="mt-2 font-body text-small text-dust leading-relaxed">
-                For residents who need transparent dues visibility, online rent
-                payment via Razorpay with automated receipts, repair request
-                tracking, and digital out-passes.
+                For residents who want to see their dues and receipts, raise and
+                follow complaints, and request leave.
               </p>
             </div>
           </div>
@@ -138,10 +137,10 @@ export default function AboutPage() {
           </p>
 
           <p className="mt-3 font-body text-body text-bark leading-relaxed">
-            When you choose a paid plan, our operations team manually configures
-            your room matrix, sharing formats, and resident records. We deliver
+            When you request setup, our operations team manually configures your
+            room matrix, sharing formats, and resident records. We deliver
             ready-to-use logins to you and your wardens within 24 hours of
-            purchase, so you start on day one without manual data entry.
+            payment, so you skip the manual data entry.
           </p>
         </section>
 
@@ -191,8 +190,8 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <ButtonLink href="/pricing" variant="primary">
-              View Plans & Pricing
+            <ButtonLink href="/request-setup" variant="primary">
+              Request setup
             </ButtonLink>
             <ButtonLink href="/contact" variant="outline">
               <Icon name="mail" size={16} />

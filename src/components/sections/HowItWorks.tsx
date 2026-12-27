@@ -10,7 +10,7 @@ import { Icon } from "@/components/ui/Icon";
  *   3. Billing and requests run themselves
  *   4. See everything in one place
  * - Outcome first, mechanism clear
- * - Ends with a prominent CTA to Pricing (/pricing)
+ * - Ends with a prominent "Request setup" CTA
  * - Pure tokens-only (no raw hex codes, rename-safe)
  */
 export function HowItWorks() {
@@ -85,32 +85,33 @@ export function HowItWorks() {
           ))}
         </div>
 
-        {/* Closing Call to Action to Pricing */}
+        {/* Closing Call to Action */}
         <div className="mt-14 mx-auto max-w-3xl rounded-card border border-line bg-sand/50 p-8 text-center shadow-sm">
           <h3 className="font-heading text-h3 font-medium text-espresso">
             Ready to experience calm property management?
           </h3>
           <p className="mt-2 font-body text-body text-dust max-w-xl mx-auto">
-            Choose your plan now. Our team connects with you within 2 hours to
-            configure your property so you start operational on day one.
+            Tell us about your hostel and we&rsquo;ll reply within 24 hours. Our
+            team sets up your property and emails your login within 24 hours of
+            payment.
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
             <ButtonLink
-              href="/pricing"
+              href="/request-setup"
               variant="primary"
               size="lg"
               className="w-full sm:w-auto font-medium"
             >
-              See Plans & Pricing
+              Request setup
             </ButtonLink>
             <ButtonLink
-              href="#contact"
+              href="/contact"
               variant="outline"
               size="lg"
               className="w-full sm:w-auto font-medium"
             >
-              Talk to Setup Team
+              Talk to us
             </ButtonLink>
           </div>
         </div>

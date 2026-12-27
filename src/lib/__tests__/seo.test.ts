@@ -20,7 +20,7 @@ describe("seo", () => {
 
   it("gives every page its own canonical, social title and image", () => {
     const meta = pageMetadata({
-      title: "Pricing Plans",
+      title: "Pricing",
       description: "d",
       path: "/pricing",
     });
@@ -32,9 +32,9 @@ describe("seo", () => {
 
   it("marks noindex pages", () => {
     const meta = pageMetadata({
-      title: "Checkout",
+      title: "Thank you",
       description: "d",
-      path: "/checkout",
+      path: "/thank-you",
       noindex: true,
     });
     expect(meta.robots).toEqual({ index: false, follow: false });

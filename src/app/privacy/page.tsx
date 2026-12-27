@@ -8,7 +8,7 @@ const privacy = legal.privacy;
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How StayPookie collects, uses and protects your information when you visit the site, contact us or buy a plan.",
+    "How StayPookie collects, uses and protects your information when you visit the site, contact us or request setup.",
   path: "/privacy",
 });
 

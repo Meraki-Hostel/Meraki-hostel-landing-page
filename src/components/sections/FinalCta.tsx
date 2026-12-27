@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 /**
  * Homepage Final CTA Section
  * - One line restating the outcome
- * - One button -> Pricing (/pricing)
+ * - One button -> Request setup
  * - No new information
  * - Pure tokens-only (no raw hex codes, rename-safe)
  */
@@ -27,7 +27,7 @@ export function FinalCta() {
             {finalCta.headline}
           </h2>
 
-          {/* One button -> Pricing */}
+          {/* One button -> Request setup */}
           <div className="mt-8 flex justify-center">
             <ButtonLink
               href={finalCta.cta.href}
