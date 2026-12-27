@@ -136,7 +136,7 @@ export function SiteHeader({
         <div className="flex items-center gap-2">
           <a
             href={brand.login.href}
-            className="hidden min-h-11 items-center rounded-btn px-3 py-2 font-body text-body font-medium text-bark no-underline transition-colors duration-(--dur-ui) ease-standard hover:bg-clay-100 hover:text-clay-600 sm:inline-flex"
+            className="hidden min-h-11 items-center rounded-btn px-3 py-2 font-body text-body font-medium text-bark no-underline transition-colors duration-(--dur-ui) ease-standard hover:bg-clay-100 hover:text-clay-600 md:inline-flex"
           >
             {brand.login.label}
           </a>
@@ -212,7 +212,7 @@ export function SiteHeader({
         <a
           href={brand.login.href}
           onClick={() => close(false)}
-          className="btn btn-outline mt-2 w-full justify-center font-medium sm:hidden"
+          className="btn btn-outline mt-2 w-full justify-center font-medium md:hidden"
         >
           {brand.login.label}
         </a>

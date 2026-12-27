@@ -21,27 +21,39 @@ export const legal = {
         ],
       },
       {
-        heading: "2. How We Use Your Information",
+        heading: "2. Student Documents, Visitors & SOS Alerts",
+        body: [
+          `Hostels and PGs use ${name} to keep records about their residents. The hostel decides what to record and is responsible for it. We store and process it on the hostel's behalf.`,
+          "Student documents: residents can upload an ID proof, admission letter, photo, police verification, rent agreement and medical certificate. We also keep whether the hostel verified or rejected each one, who did so, and any note. Files are kept in private storage provided by Cloudflare and open only through links that expire after a few minutes.",
+          "Visitors: for each visit we store the visitor's name, phone number, relation to the resident, purpose, and the date and time, along with the hostel's decision and the check-in and check-out times. The resident or the hostel's staff enter these details, so they may not come from the visitor directly.",
+          `SOS alerts: we store the type of emergency, the resident's message and location, who responded and when, and any closing note. The location is what the resident types, or their room and bed if they leave it blank. ${name} does not read the phone's GPS location. Alerts go to the property's managers and the hostel's owners in the app, and may also be emailed to them with the resident's phone number. They do not go to the police, ambulance or fire services.`,
+          `Who can see these records: residents see only their own. Managers see those of their own property, and owners see those of the properties in their organization. The ${name} team can access them only to run, secure and support the service.`,
+          "How long we keep them: these records are not deleted automatically when a resident moves out. A resident can ask for their account and data to be deleted, in the app or at the hostel office, and the hostel replies within 30 days. Once the resident has moved out and the hostel closes the account, their documents, visitor records and SOS alerts are deleted. The hostel keeps the resident's name, stay dates and payment records, as well as its activity log and past staff notifications, which can still mention a document, a visitor or an SOS alert.",
+          `Residents can read the app's own privacy policy at app.staypookie.com/privacy. Visitors can ask the hostel, or email us at ${brand.contact.email}, about the details held on them.`,
+        ],
+      },
+      {
+        heading: "3. How We Use Your Information",
         body: [
           `We use collected information solely to reply to you, provision and configure your ${name} instance, generate automated rent ledgers, deliver login credentials within 24 hours, and provide ongoing operational support.`,
           "We do not sell, rent, or trade your personal or business data to advertisers or third-party brokers under any circumstances.",
         ],
       },
       {
-        heading: "3. Data Security & Storage",
+        heading: "4. Data Security & Storage",
         body: [
           "All data transmissions are encrypted using standard SSL/TLS protocols. Access to customer management records is restricted to authorized operations specialists responsible for configuring your property.",
           "Data is retained for the active duration of your paid subscription and archived in compliance with applicable commercial and tax regulations in India.",
         ],
       },
       {
-        heading: "4. Cookies & Analytics",
+        heading: "5. Cookies & Analytics",
         body: [
           "With your permission we use Google Analytics to count visits and see which pages are useful. No analytics code is loaded and no analytics cookie is set unless you choose Accept on the cookie banner. You can change your choice at any time with the Cookie settings link in the footer.",
         ],
       },
       {
-        heading: "5. Contacting Us",
+        heading: "6. Contacting Us",
         body: [
           `If you have questions regarding this Privacy Policy or wish to request data updates, please contact our team at ${brand.contact.email}.`,
         ],
